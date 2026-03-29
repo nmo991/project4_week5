@@ -7,7 +7,7 @@ import itemsRouter from './routes/routes.js'
 // import the router from your routes file
 
 
-dotenv.config()
+dotenv.config({ path: './.env' })
 
 const PORT = process.env.PORT || 3000
 

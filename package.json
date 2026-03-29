@@ -2,8 +2,9 @@
   "name": "boltbucket",
   "type": "module",
   "scripts": {
-    "dev": "concurrently \"cd client && vite\" \"cd server && nodemon server\"",
-    "start": "cd server && node server",
+    "dev": "concurrently \"cd client && vite\" \"cd server && npm run reset && nodemon server\"",
+    "start": "cd server && npm run reset && nodemon server.js",
+    "reset": "cd config && node reset.js",
     "build": "cd client && vite build"
   },
   "dependencies": {
