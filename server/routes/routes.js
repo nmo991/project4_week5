@@ -1,5 +1,5 @@
 import express from 'express'
-import ItemsController from '../controllers/items.js'
+import ItemsController from '../controllers/controllers.js'
 
 const router = express.Router()
 
