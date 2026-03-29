@@ -2,6 +2,7 @@ import express from 'express'
 import path from 'path'
 import favicon from 'serve-favicon'
 import dotenv from 'dotenv'
+import itemsRouter from './routes/routes.js'
 
 // import the router from your routes file
 
@@ -23,7 +24,11 @@ else if (process.env.NODE_ENV === 'production') {
 }
 
 // specify the api path for the server to use
+app.use('/items', itemsRouter)
 
+app.get('/', (req, res) => {
+    res.status(200).send('<h1 style="text-align: center; margin-top: 50px;">DIY Delight API</h1>')
+})
 
 if (process.env.NODE_ENV === 'production') {
     app.get('/*', (_, res) =>
