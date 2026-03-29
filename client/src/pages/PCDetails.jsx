@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import '../App.css'
 import '../css/PCDetails.css'
 import { deletePC, getPCById } from '../services/PCsAPI'
+import getOptionImage from '../utilities/optionImages'
 
 const PCDetails = () => {
     const { id } = useParams()
@@ -32,10 +33,6 @@ const PCDetails = () => {
         const amount = Number(value)
         if (Number.isNaN(amount)) return '$0.00'
         return `$${amount.toFixed(2)}`
-    }
-
-    const getOptionImage = (label, value) => {
-        return `https://placehold.co/500x280/1f2937/f9fafb?text=${encodeURIComponent(`${label}: ${value}`)}`
     }
 
     const optionRows = pc
@@ -73,6 +70,14 @@ const PCDetails = () => {
 
                 {pc && (
                     <>
+                        <section className='pc-details-actions'>
+                            <Link to={`/edit/${id}`} role='button'>
+                                Edit
+                            </Link>
+                            <button type='button' onClick={handleDelete} disabled={isDeleting}>
+                                {isDeleting ? 'Deleting...' : 'Delete'}
+                            </button>
+                        </section>
                         <section className='pc-summary'>
                             <h3>{pc.name}</h3>
                             <p className='pc-price'>Total: {formatPrice(pc.price)}</p>
@@ -82,8 +87,8 @@ const PCDetails = () => {
                             {optionRows.map((option) => (
                                 <article key={option.label} className='pc-option-card'>
                                     <img
-                                        src={getOptionImage(option.label, option.value)}
-                                        alt={`${option.label} selected option`}
+                                        src={getOptionImage(option.label)}
+                                        alt={`${option.label}: ${option.value}`}
                                         loading='lazy'
                                     />
                                     <h4>{option.label}</h4>
@@ -92,14 +97,6 @@ const PCDetails = () => {
                             ))}
                         </section>
 
-                        <section className='pc-details-actions'>
-                            <Link to={`/edit/${id}`} role='button'>
-                                Edit
-                            </Link>
-                            <button type='button' onClick={handleDelete} disabled={isDeleting}>
-                                {isDeleting ? 'Deleting...' : 'Delete'}
-                            </button>
-                        </section>
                     </>
                 )}
             </main>

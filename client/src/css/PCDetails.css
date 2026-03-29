@@ -14,6 +14,7 @@
 
 .pc-details-container h2 {
 	margin-top: 0;
+    width: 20%;
 }
 
 .pc-summary {
@@ -25,7 +26,7 @@
 	border: 1px solid rgba(0, 0, 0, 0.12);
 	border-radius: 12px;
 	padding: 1rem 1.25rem;
-	margin-bottom: 1.25rem;
+	margin-bottom: 0;
 }
 
 .pc-summary h3 {
@@ -70,7 +71,7 @@
 	display: flex;
 	justify-content: flex-end;
 	gap: 0.6rem;
-	margin-top: 1.5rem;
+	margin-top: 0;
 }
 
 .pc-details-actions [role='button'],
