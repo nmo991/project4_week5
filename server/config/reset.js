@@ -10,11 +10,13 @@ const createPCTable = async () => {
 
         CREATE TABLE IF NOT EXISTS pcs (
             id SERIAL PRIMARY KEY,
+            name VARCHAR(255) NOT NULL,
             cpu VARCHAR(255) NOT NULL,
             gpu VARCHAR(255) NOT NULL,
             ram VARCHAR(255) NOT NULL,
             storage VARCHAR(255) NOT NULL,
-            pc_case VARCHAR(255) NOT NULL
+            pc_case VARCHAR(255) NOT NULL,
+            price VARCHAR(255) NOT NULL
         )
     `
 
@@ -31,15 +33,17 @@ const seedPCTable = async () => {
 
     pcData.forEach((pc) => {
         const insertQuery = {
-            text: 'INSERT INTO pcs (cpu, gpu, ram, storage, pc_case) VALUES ($1, $2, $3, $4, $5)'
+            text: 'INSERT INTO pcs (name, cpu, gpu, ram, storage, pc_case, price) VALUES ($1, $2, $3, $4, $5, $6, $7)'
         }
 
         const values = [
+            pc.name,
             pc.cpu,
             pc.gpu,
             pc.ram,
             pc.storage,
-            pc.case
+            pc.pc_case,
+            pc.price
         ]
 
         pool.query(insertQuery, values, (err, res) => {
@@ -48,7 +52,7 @@ const seedPCTable = async () => {
                 return
             }
 
-            console.log(`✅ ${pc.cpu} added successfully`)
+            console.log(`✅ ${pc.name} added successfully`)
         })
     })
 }

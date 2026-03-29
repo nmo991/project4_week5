@@ -1,7 +1,7 @@
 import React from 'react'
 import '../App.css'
 
-const CreateCar = () => {
+const CreatePC = () => {
 
     return (
         <div>
@@ -10,4 +10,4 @@ const CreateCar = () => {
     )
 }
 
-export default CreateCar
+export default CreatePC
