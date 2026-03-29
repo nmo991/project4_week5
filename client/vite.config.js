@@ -16,7 +16,7 @@ export default defineConfig({
   },
   server: {
     proxy: {
-      '/api': {
+      '/pcs': {
         target: 'http://localhost:3000'
       }
     }

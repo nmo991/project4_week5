@@ -11,19 +11,19 @@ const App = () => {
   let element = useRoutes([
     {
       path: '/',
-      element: <CreatePC title='BOLT BUCKET | Customize' />
+      element: <CreatePC title='BUILD YOUR PC | Create' />
     },
     {
       path:'/custompcs',
-      element: <ViewPCs title='BOLT BUCKET | Custom PCs' />
+      element: <ViewPCs title='BUILD YOUR PC | View PCs' />
     },
     {
       path: '/custompcs/:id',
-      element: <PCDetails title='BOLT BUCKET | View' />
+      element: <PCDetails title='BUILD YOUR PC | View PC' />
     },
     {
       path: '/edit/:id',
-      element: <EditPC title='BOLT BUCKET | Edit' />
+      element: <EditPC title='BUILD YOUR PC | Edit' />
     }
   ])
 
