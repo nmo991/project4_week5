@@ -46,9 +46,8 @@
 }
 
 #root main {
-    display: flex;
-    overflow-x: hidden;
-    overflow-y: hidden;
+    display: block;
+    overflow: visible;
 }
 
 #root article {
