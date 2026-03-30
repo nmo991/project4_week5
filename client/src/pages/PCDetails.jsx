@@ -87,7 +87,7 @@ const PCDetails = () => {
                             {optionRows.map((option) => (
                                 <article key={option.label} className='pc-option-card'>
                                     <img
-                                        src={getOptionImage(option.label)}
+                                        src={getOptionImage(option.label, option.value)}
                                         alt={`${option.label}: ${option.value}`}
                                         loading='lazy'
                                     />

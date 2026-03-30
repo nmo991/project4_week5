@@ -1,0 +1,214 @@
+.edit-pc-page {
+	display: flex;
+	justify-content: center;
+	padding: 2rem 2.5rem;
+}
+
+.edit-pc-container {
+	width: min(1200px, 100%);
+	background-color: rgba(70, 56, 56, 0.92);
+	border-radius: 16px;
+	padding: 1.5rem;
+}
+
+.edit-pc-container h2 {
+	margin-top: 0;
+}
+
+.edit-top-row {
+	display: flex;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-bottom: 1rem;
+}
+
+.main-options {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0.8rem;
+	flex: 1;
+}
+
+.option-block {
+	background-color: #5a5858;
+	border: 1px solid rgba(0, 0, 0, 0.12);
+	border-radius: 12px;
+	padding: 0.8rem;
+}
+
+.option-block label {
+	display: block;
+	margin-bottom: 0.35rem;
+	font-weight: 600;
+}
+
+.option-block select {
+	margin: 0;
+}
+
+.name-and-action {
+	min-width: 260px;
+	max-width: 300px;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-start;
+	background-color: #5a5858;
+	border: 1px solid rgba(0, 0, 0, 0.12);
+	border-radius: 12px;
+	padding: 0.8rem;
+}
+
+.name-and-action label {
+	font-weight: 600;
+	margin-bottom: 0.35rem;
+}
+
+.name-and-action input {
+	margin: 0;
+}
+
+.name-and-action button {
+	margin: 0.6rem 0 0 0;
+	width: 100%;
+}
+
+.radio-row {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1rem;
+	margin-bottom: 1rem;
+	align-items: stretch;
+}
+
+.radio-row fieldset {
+	margin: 0;
+	background-color: #5a5858;
+	border: 1px solid rgba(0, 0, 0, 0.12);
+	border-radius: 12px;
+	padding: 0.9rem 1rem 1rem;
+	min-width: 0;
+}
+
+.radio-row legend {
+	margin: 0;
+	padding: 0 0.35rem;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+}
+
+.radio-group {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.65rem;
+}
+
+.radio-option {
+	display: flex;
+	align-items: center;
+	gap: 0.45rem;
+	margin: 0;
+	padding: 0.55rem 0.65rem;
+	border: 1px solid rgba(255, 255, 255, 0.18);
+	border-radius: 10px;
+	background-color: rgba(0, 0, 0, 0.14);
+	cursor: pointer;
+	line-height: 1.2;
+}
+
+.radio-option input {
+	margin: 0;
+	accent-color: #ffffff;
+}
+
+.radio-option:hover {
+	border-color: rgba(255, 255, 255, 0.45);
+}
+
+@supports selector(.radio-option:has(input:checked)) {
+	.radio-option:has(input:checked) {
+		border-color: rgba(255, 255, 255, 0.75);
+		background-color: rgba(255, 255, 255, 0.12);
+	}
+}
+
+.live-preview {
+	background-color: #5a5858;
+	border: 1px solid rgba(0, 0, 0, 0.12);
+	border-radius: 12px;
+	padding: 0.9rem;
+}
+
+.live-price {
+	margin: 0 0 0.8rem 0;
+	font-weight: 700;
+}
+
+.preview-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0.75rem;
+}
+
+.preview-card {
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	border-radius: 10px;
+	padding: 0.65rem;
+	background-color: rgba(0, 0, 0, 0.12);
+}
+
+.preview-card h4 {
+	margin: 0 0 0.35rem 0;
+}
+
+.preview-card img {
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+	border-radius: 8px;
+	margin-bottom: 0.4rem;
+}
+
+.preview-card p {
+	margin: 0;
+}
+
+.error-message {
+	color: #8b0000;
+}
+
+@media (max-width: 1024px) {
+	.edit-top-row {
+		flex-direction: column;
+	}
+
+	.name-and-action {
+		min-width: 0;
+		max-width: none;
+	}
+
+	.main-options {
+		grid-template-columns: 1fr;
+	}
+
+	.preview-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 700px) {
+	.edit-pc-page {
+		padding: 1.25rem 1rem;
+	}
+
+	.radio-row {
+		grid-template-columns: 1fr;
+	}
+
+	.radio-group {
+		grid-template-columns: 1fr;
+	}
+
+	.preview-grid {
+		grid-template-columns: 1fr;
+	}
+}
