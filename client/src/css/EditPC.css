@@ -213,7 +213,13 @@
 }
 
 .error-message {
-	color: #8b0000;
+	color: #ffffff;
+	text-transform: uppercase;
+}
+
+.error-keyword {
+	text-decoration: underline;
+	font-weight: 700;
 }
 
 @media (max-width: 1024px) {

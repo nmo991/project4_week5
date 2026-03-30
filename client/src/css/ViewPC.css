@@ -35,7 +35,7 @@
 }
 .pc-row-content h3 {
 	margin: 0 0 -0.25rem 0;
-	font-size: 10rem;
+	font-size: 1.35rem;
 	font-weight: 700;
 }
 
@@ -48,8 +48,23 @@
 	font-weight: 700;
 }
 
+.pc-row-actions {
+	display: flex;
+	flex-direction: column;
+	gap: 0.45rem;
+	min-width: 96px;
+}
+
+.pc-row-actions [role='button'],
+.pc-row-actions button {
+	margin: 0;
+	width: 100%;
+	text-align: center;
+}
+
 .error-message {
-	color: #8b0000;
+	color: #ffffff;
+	text-transform: uppercase;
 }
 
 .empty-message {
@@ -60,5 +75,9 @@
 	.pc-row {
 		flex-direction: column;
 		align-items: flex-start;
+	}
+
+	.pc-row-actions {
+		width: 100%;
 	}
 }

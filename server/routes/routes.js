@@ -7,7 +7,7 @@ const router = express.Router()
 router.get('/', PCController.getPCs)
 router.get('/:pcId', PCController.getPCById)
 
-router.post('/createpc', PCController.createPC)
+router.post('/', PCController.createPC)
 router.patch('/:pcId', PCController.updatePC)
 router.delete('/:pcId', PCController.deletePC)
 

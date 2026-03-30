@@ -64,7 +64,7 @@ const PCDetails = () => {
             <main className='pc-details-container'>
                 <h2>PC Details</h2>
 
-                {error && <p className='error-message'>{error}</p>}
+                {error && <p className='error-message'>! {error}</p>}
 
                 {!error && !pc && <p>Loading build...</p>}
 

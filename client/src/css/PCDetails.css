@@ -84,7 +84,8 @@
 }
 
 .error-message {
-	color: #8b0000;
+	color: #ffffff;
+	text-transform: uppercase;
 }
 
 @media (max-width: 960px) {

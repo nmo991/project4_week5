@@ -4,6 +4,7 @@ import '../App.css'
 import '../css/EditPC.css'
 import { getPCById, updatePC } from '../services/PCsAPI'
 import getOptionImage from '../utilities/optionImages'
+import { isCpuGpuCompatible } from '../utilities/compatibility'
 
 const CPU_OPTIONS = [
     { value: 'Intel Core i3-12100F', price: 100 },
@@ -42,10 +43,15 @@ const getOptionPrice = (value, options) => {
     return match ? match.price : 0
 }
 
+const getCompatibilityMessage = (cpu, gpu) => {
+    return `GPU too slow for CPU. ${cpu} is not compatible with ${gpu}.`
+}
+
 const EditPC = () => {
     const { id } = useParams()
     const navigate = useNavigate()
     const [error, setError] = useState('')
+    const [showCompatibilityError, setShowCompatibilityError] = useState(false)
     const [isSaving, setIsSaving] = useState(false)
     const [isLoading, setIsLoading] = useState(true)
     const [pcForm, setPcForm] = useState({
@@ -95,20 +101,42 @@ const EditPC = () => {
     }, [pcForm])
 
     const canSubmit = pcForm.name.trim() !== '' && pcForm.cpu !== '' && pcForm.gpu !== ''
+    const hasValidCompatibility = isCpuGpuCompatible(pcForm.cpu, pcForm.gpu)
 
     const formatPrice = (value) => `$${Number(value).toFixed(2)}`
 
     const handleChange = (event) => {
         const { name, value } = event.target
-        setPcForm((prev) => ({ ...prev, [name]: value }))
+        setPcForm((prev) => {
+            const next = { ...prev, [name]: value }
+
+            if ((name === 'cpu' || name === 'gpu') && next.cpu && next.gpu && !isCpuGpuCompatible(next.cpu, next.gpu)) {
+                const message = getCompatibilityMessage(next.cpu, next.gpu)
+                setError(message)
+                setShowCompatibilityError(true)
+                window.alert(message)
+            } else if (error && isCpuGpuCompatible(next.cpu, next.gpu)) {
+                setError('')
+                setShowCompatibilityError(false)
+            }
+
+            return next
+        })
     }
 
     const handleSubmit = async (event) => {
         event.preventDefault()
         setError('')
+        setShowCompatibilityError(false)
 
         if (!canSubmit) {
             setError('Name, CPU, and GPU are required before saving.')
+            return
+        }
+
+        if (!hasValidCompatibility) {
+            setError(getCompatibilityMessage(pcForm.cpu, pcForm.gpu))
+            setShowCompatibilityError(true)
             return
         }
 
@@ -139,12 +167,24 @@ const EditPC = () => {
     return (
         <div className='edit-pc-page'>
             <main className='edit-pc-container'>
-                {error && <p className='error-message'>{error}</p>}
+                {error && (
+                    <p className='error-message'>
+                        ! {showCompatibilityError ? (
+                            <>
+                                <span className='error-keyword'>GPU</span> TOO SLOW FOR <span className='error-keyword'>CPU</span>.{' '}
+                                <span className='error-keyword'>{pcForm.cpu}</span> IS NOT COMPATIBLE WITH{' '}
+                                <span className='error-keyword'>{pcForm.gpu}</span>.
+                            </>
+                        ) : (
+                            error
+                        )}
+                    </p>
+                )}
 
                 <form onSubmit={handleSubmit}>
                     <section className='edit-header-row'>
                         <h2>Edit PC</h2>
-                        <button className='edit-submit-btn' type='submit' disabled={!canSubmit || isSaving}>
+                        <button className='edit-submit-btn' type='submit' disabled={!canSubmit || !hasValidCompatibility || isSaving}>
                             {isSaving ? 'Saving...' : 'Create'}
                         </button>
                     </section>

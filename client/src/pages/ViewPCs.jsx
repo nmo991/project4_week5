@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import '../App.css'
 import '../css/ViewPC.css'
-import { getAllPCs } from '../services/PCsAPI'
+import { deletePC, getAllPCs } from '../services/PCsAPI'
 
 const ViewPCs = () => {
     const [pcs, setPcs] = useState([])
@@ -26,13 +26,25 @@ const ViewPCs = () => {
         if (Number.isNaN(amount)) return '$0.00'
         return `$${amount.toFixed(2)}`
     }
+
+    const handleDelete = async (id) => {
+        const shouldDelete = window.confirm('Delete this PC build?')
+        if (!shouldDelete) return
+
+        try {
+            await deletePC(id)
+            setPcs((prev) => prev.filter((pc) => pc.id !== id))
+        } catch (err) {
+            setError(err.message)
+        }
+    }
     
     return (
         <div className='view-pcs-page'>
             <main className='pc-list-container'>
                 <h2>Created PCs</h2>
 
-                {error && <p className='error-message'>{error}</p>}
+                {error && <p className='error-message'>! {error}</p>}
 
                 {!error && pcs.length === 0 && (
                     <p className='empty-message'>No PCs created yet.</p>
@@ -50,9 +62,17 @@ const ViewPCs = () => {
                             <p className='pc-price'>Total: {formatPrice(pc.price)}</p>
                         </div>
 
-                        <Link to={`/custompcs/${pc.id}`} role='button'>
-                            Details
-                        </Link>
+                        <div className='pc-row-actions'>
+                            <Link to={`/custompcs/${pc.id}`} role='button'>
+                                Details
+                            </Link>
+                            <Link to={`/edit/${pc.id}`} role='button'>
+                                Edit
+                            </Link>
+                            <button type='button' onClick={() => handleDelete(pc.id)}>
+                                Delete
+                            </button>
+                        </div>
                     </article>
                 ))}
             </main>

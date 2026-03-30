@@ -10,12 +10,12 @@ import './App.css'
 const App = () => {
   let element = useRoutes([
     {
-      path: '/',
-      element: <CreatePC title='BUILD YOUR PC | Create' />
-    },
-    {
       path:'/custompcs',
       element: <ViewPCs title='BUILD YOUR PC | Home' />
+    },
+    {
+      path:'/createpc',
+      element: <CreatePC title='BUILD YOUR PC | Create' />
     },
     {
       path: '/custompcs/:id',
