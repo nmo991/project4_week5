@@ -1,13 +1,1 @@
-*.gif filter=lfs diff=lfs merge=lfs -text
-*.gif
-exit
-sd
-f
-sdf
-sdfklasjdf
-\\q
-quit
-dequote
- filter=lfs diff=lfs merge=lfs -text
-*.gif !text !filter !merge !diff
 gif.gif !text !filter !merge !diff
