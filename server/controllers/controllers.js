@@ -49,7 +49,7 @@ const updatePC = async (req, res) => {
     const { name, cpu, gpu, ram, storage, pc_case, price } = req.body
 
     const results = await pool.query(`
-    UPDATE pcs SET name = $1, cpu = $2, gpu = $3, ram = $4, storage = $5, pc_case = $6, price = $7 WHERE id = $8`,
+    UPDATE pcs SET name = $1, cpu = $2, gpu = $3, ram = $4, storage = $5, pc_case = $6, price = $7 WHERE id = $8 RETURNING *`,
     [name, cpu, gpu, ram, storage, pc_case, price, id]
   )
   
