@@ -15,7 +15,7 @@ const App = () => {
     },
     {
       path:'/custompcs',
-      element: <ViewPCs title='BUILD YOUR PC | View PCs' />
+      element: <ViewPCs title='BUILD YOUR PC | Home' />
     },
     {
       path: '/custompcs/:id',

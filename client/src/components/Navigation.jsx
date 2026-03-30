@@ -10,8 +10,8 @@ const Navigation = () => {
             </ul>
 
             <ul>
-                <li><a href='/' role='button'>Customize</a></li>
-                <li><a href='/custompcs' role='button'>View PCs</a></li>
+                <li><a href='/createpc' role='button'>Customize</a></li>
+                <li><a href='/custompcs' role='button'>Home</a></li>
             </ul>
             
         </nav>

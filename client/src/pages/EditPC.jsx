@@ -139,10 +139,16 @@ const EditPC = () => {
     return (
         <div className='edit-pc-page'>
             <main className='edit-pc-container'>
-                <h2>Edit PC</h2>
                 {error && <p className='error-message'>{error}</p>}
 
                 <form onSubmit={handleSubmit}>
+                    <section className='edit-header-row'>
+                        <h2>Edit PC</h2>
+                        <button className='edit-submit-btn' type='submit' disabled={!canSubmit || isSaving}>
+                            {isSaving ? 'Saving...' : 'Create'}
+                        </button>
+                    </section>
+
                     <section className='edit-top-row'>
                         <div className='main-options'>
                             <div className='option-block'>
@@ -193,9 +199,6 @@ const EditPC = () => {
                                 placeholder='Enter a name'
                                 required
                             />
-                            <button type='submit' disabled={!canSubmit || isSaving}>
-                                {isSaving ? 'Saving...' : 'Create'}
-                            </button>
                         </div>
                     </section>
 

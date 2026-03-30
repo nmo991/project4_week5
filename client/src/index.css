@@ -12,10 +12,11 @@
     --card-sectionning-background-color: rgba(0, 0, 0, 0.8);
     --form-element-active-border-color: var(--color);
     --form-element-placeholder-color: gray;
+    font-size: 55%;
 }
 
 #root h1 {
-    font-size: 3rem;
+    font-size: 1.65rem;
     margin-bottom: 0px;
 }
 
@@ -24,7 +25,7 @@
 }
 
 #root h3 {
-    font-size: 1.5rem;
+    font-size: 0.825rem;
     margin-bottom: 0px;
 }
 

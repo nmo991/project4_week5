@@ -15,6 +15,22 @@
 	margin-top: 0;
 }
 
+.edit-header-row {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 1rem;
+	margin-bottom: 1rem;
+}
+
+.edit-header-row h2 {
+	margin: 0;
+}
+
+.edit-submit-btn {
+	margin: 0;
+}
+
 .edit-top-row {
 	display: flex;
 	justify-content: space-between;
@@ -40,10 +56,20 @@
 	display: block;
 	margin-bottom: 0.35rem;
 	font-weight: 600;
+	color: #f5f8ff;
 }
 
 .option-block select {
 	margin: 0;
+	color: #f5f8ff;
+	appearance: none !important;
+	-webkit-appearance: none !important;
+	-moz-appearance: none !important;
+	padding-right: 2rem !important;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23f5f8ff' d='M5.25 7.5L10 12.25L14.75 7.5z'/%3E%3C/svg%3E") !important;
+	background-repeat: no-repeat !important;
+	background-position: right 0.65rem center !important;
+	background-size: 1rem !important;
 }
 
 .name-and-action {
@@ -61,10 +87,16 @@
 .name-and-action label {
 	font-weight: 600;
 	margin-bottom: 0.35rem;
+	color: #f5f8ff;
 }
 
 .name-and-action input {
 	margin: 0;
+	color: #f5f8ff;
+}
+
+.name-and-action input::placeholder {
+	color: #d9e2ff;
 }
 
 .name-and-action button {
@@ -94,6 +126,7 @@
 	padding: 0 0.35rem;
 	font-weight: 700;
 	letter-spacing: 0.02em;
+	color: #f5f8ff;
 }
 
 .radio-group {
@@ -113,6 +146,7 @@
 	background-color: rgba(0, 0, 0, 0.14);
 	cursor: pointer;
 	line-height: 1.2;
+	color: #f5f8ff;
 }
 
 .radio-option input {
@@ -141,6 +175,7 @@
 .live-price {
 	margin: 0 0 0.8rem 0;
 	font-weight: 700;
+	color: #f5f8ff;
 }
 
 .preview-grid {
@@ -158,18 +193,23 @@
 
 .preview-card h4 {
 	margin: 0 0 0.35rem 0;
+	color: #f5f8ff;
 }
 
 .preview-card img {
-	width: 100%;
+	width: 55%;
 	aspect-ratio: 16 / 9;
 	object-fit: cover;
 	border-radius: 8px;
+	display: block;
+	margin-left: auto;
+	margin-right: auto;
 	margin-bottom: 0.4rem;
 }
 
 .preview-card p {
 	margin: 0;
+	color: #eef3ff;
 }
 
 .error-message {
@@ -179,6 +219,10 @@
 @media (max-width: 1024px) {
 	.edit-top-row {
 		flex-direction: column;
+	}
+
+	.edit-header-row {
+		align-items: flex-start;
 	}
 
 	.name-and-action {
